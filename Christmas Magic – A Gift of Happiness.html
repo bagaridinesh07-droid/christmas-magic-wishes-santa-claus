@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Magic – A Gift of Happiness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Fonts & Festive Animations */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(ellipse at top, #132245 0%, #091126 55%, #040814 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-christmas-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-christmas-title {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        /* Santa Sleigh Animation */
+        @keyframes flySanta {
+            0% {
+                transform: translateX(-110%) translateY(10px) rotate(-2deg);
+            }
+            25% {
+                transform: translateX(-20%) translateY(-8px) rotate(1deg);
+            }
+            50% {
+                transform: translateX(35%) translateY(10px) rotate(-1.5deg);
+            }
+            75% {
+                transform: translateX(85%) translateY(-6px) rotate(1.5deg);
+            }
+            100% {
+                transform: translateX(125vw) translateY(8px) rotate(-1deg);
+            }
+        }
+
+        .santa-sleigh-wrapper {
+            animation: flySanta 22s linear infinite;
+            will-change: transform;
+        }
+
+        /* Sticker Cutout Styling */
+        .santa-sticker {
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(253, 224, 71, 0.45));
+            width: 240px;
+            height: 135px;
+            animation: floatSantaBob 2.8s ease-in-out infinite;
+        }
+        @media (min-width: 640px) {
+            .santa-sticker {
+                width: 310px;
+                height: 168px;
+            }
+        }
+
+        @keyframes floatSantaBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        @media (min-width: 640px) {
+            .santa-sticker {
+                width: 225px;
+                height: 144px;
+            }
+        }
+
+        .santa-sleigh-wrapper {
+            animation: flySanta 22s linear infinite;
+            will-change: transform;
+        }
+
+        /* Twinkling Stars */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 3s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Golden Shimmer Text */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 40%, #fef3c7 60%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 24px rgba(245, 158, 11, 0.35);
+        }
+
+        /* Glassmorphism Festive Card */
+        .festive-glass {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(253, 224, 71, 0.22);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Festive String Lights */
+        @keyframes glowBulb {
+            0%, 100% { filter: brightness(1); transform: scale(1); }
+            50% { filter: brightness(1.65); transform: scale(1.12); }
+        }
+
+        .light-bulb {
+            animation: glowBulb 2s infinite alternate;
+        }
+
+        /* Floating / Interactive Emojis */
+        @keyframes floatBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(6deg); }
+        }
+
+        .interactive-emoji {
+            animation: floatBob var(--bob-dur, 3.5s) ease-in-out infinite;
+            animation-delay: var(--bob-delay, 0s);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .interactive-emoji:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        .interactive-emoji:active {
+            transform: scale(0.9);
+        }
+
+        /* Sparkle Burst Particle */
+        @keyframes particleFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.2);
+            }
+        }
+
+        .sparkle-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.25rem;
+            animation: particleFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Snowfall Canvas Background -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10 w-full h-full"></canvas>
+
+    <!-- Twinkling Starfield Layer -->
+    <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Glowing Full Moon -->
+    <div class="fixed top-14 right-8 sm:right-16 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-amber-100 via-yellow-100 to-amber-200/80 shadow-[0_0_65px_rgba(254,243,199,0.55)] pointer-events-none z-0 opacity-90"></div>
+
+    <!-- Top Control Bar: Sound (Left), String Lights (Center), Language Translate (Right) -->
+    <div class="relative z-30 w-full py-2.5 px-3 sm:px-6 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <!-- Left: Sound Sign (Jingle Bells) -->
+            <button
+                id="soundToggleBtn"
+                type="button"
+                aria-label="Toggle Jingle Bells Music"
+                class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold shadow-lg transition active:scale-95 cursor-pointer shrink-0"
+            >
+                <!-- Speaker Muted Icon (Default) -->
+                <svg id="soundOffIcon" class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" />
+                    <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" />
+                </svg>
+                <!-- Speaker Playing Icon -->
+                <svg id="soundOnIcon" class="w-5 h-5 text-emerald-300 hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 010 14.14" />
+                </svg>
+                <span id="soundLabel" class="hidden xs:inline sm:inline">Jingle Bells</span>
+            </button>
+
+            <!-- Center: Festive String Lights -->
+            <div id="stringLights" class="flex-1 flex justify-around items-center overflow-hidden px-1"></div>
+
+            <!-- Right: Language Translate Sign & Dropdown -->
+            <div class="relative shrink-0" id="langDropdownWrapper">
+                <button
+                    id="langToggleBtn"
+                    type="button"
+                    aria-label="Select Language"
+                    aria-expanded="false"
+                    class="flex items-center justify-center p-2.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 shadow-lg transition active:scale-95 cursor-pointer"
+                >
+                    <!-- Clean Translate / Language Icon -->
+                    <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                </button>
+
+                <!-- Language Selection Menu -->
+                <div
+                    id="langDropdownMenu"
+                    class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-slate-900/95 border border-sky-400/35 shadow-2xl backdrop-blur-xl py-1.5 z-50 overflow-hidden"
+                >
+                    <button type="button" data-lang="en" class="lang-option w-full px-4 py-2.5 text-left text-sm font-medium text-amber-300 bg-sky-500/20 hover:bg-sky-500/25 flex items-center justify-between transition cursor-pointer">
+                        <span>English</span>
+                        <span class="lang-check text-xs">✓</span>
+                    </button>
+                    <button type="button" data-lang="hi" class="lang-option w-full px-4 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-sky-500/25 flex items-center justify-between transition cursor-pointer">
+                        <span>हिन्दी (Hindi)</span>
+                        <span class="lang-check text-xs hidden">✓</span>
+                    </button>
+                    <button type="button" data-lang="es" class="lang-option w-full px-4 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-sky-500/25 flex items-center justify-between transition cursor-pointer">
+                        <span>Español (Spanish)</span>
+                        <span class="lang-check text-xs hidden">✓</span>
+                    </button>
+                    <button type="button" data-lang="pt" class="lang-option w-full px-4 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-sky-500/25 flex items-center justify-between transition cursor-pointer">
+                        <span>Português</span>
+                        <span class="lang-check text-xs hidden">✓</span>
+                    </button>
+                    <button type="button" data-lang="ml" class="lang-option w-full px-4 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-sky-500/25 flex items-center justify-between transition cursor-pointer">
+                        <span>മലയാളം (Malayalam)</span>
+                        <span class="lang-check text-xs hidden">✓</span>
+                    </button>
+                    <button type="button" data-lang="ta" class="lang-option w-full px-4 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-sky-500/25 flex items-center justify-between transition cursor-pointer">
+                        <span>தமிழ் (Tamil)</span>
+                        <span class="lang-check text-xs hidden">✓</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 pb-16 pt-4 flex flex-col items-center">
+
+        <!-- Header / Animated Santa Sky Banner -->
+        <header class="w-full relative overflow-hidden rounded-3xl festive-glass p-5 sm:p-8 mb-8 text-center">
+            <!-- Animated Santa Claus & Reindeer Sticker -->
+            <div class="relative h-36 sm:h-44 w-full overflow-hidden mb-3 flex items-center">
+                <div class="santa-sleigh-wrapper flex items-center whitespace-nowrap">
+                    <!-- Custom High-Detail Santa & Sleigh Sticker matching uploaded artwork -->
+                    <svg viewBox="0 0 420 220" class="santa-sticker" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Santa Claus flying in his sleigh">
+                        <defs>
+                            <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="55%" stop-color="#dc2626"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </linearGradient>
+                            <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fef08a"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#b45309"/>
+                            </linearGradient>
+                            <linearGradient id="reindeerFur" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ea8c3a"/>
+                                <stop offset="100%" stop-color="#b45309"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- White Sticker Die-Cut Outer Outline -->
+                        <g stroke="#ffffff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff">
+                            <path d="M35,165 C55,185 155,185 185,155 L205,125 C220,115 215,90 195,95 L165,105 L155,55 C165,45 162,25 145,25 C128,25 122,40 120,52 L85,32 L42,58 L30,95 C18,110 22,145 35,165 Z"/>
+                            <ellipse cx="285" cy="95" rx="48" ry="38"/>
+                            <ellipse cx="365" cy="82" rx="45" ry="36"/>
+                        </g>
+
+                        <!-- Golden Sleigh Runners -->
+                        <path d="M38,162 C62,186 156,184 186,154 C196,144 192,132 182,136 C174,140 176,150 183,150" fill="none" stroke="url(#goldTrim)" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M68,148 L64,172 M138,146 L142,169" stroke="url(#goldTrim)" stroke-width="6" stroke-linecap="round"/>
+
+                        <!-- Colorful Gift Boxes Stacked Behind Santa -->
+                        <rect x="44" y="54" width="34" height="32" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                        <rect x="58" y="54" width="6" height="32" fill="#facc15"/>
+                        <rect x="44" y="67" width="34" height="6" fill="#facc15"/>
+
+                        <rect x="74" y="42" width="32" height="36" rx="4" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+                        <rect x="87" y="42" width="6" height="36" fill="#fde047"/>
+                        <rect x="74" y="57" width="32" height="6" fill="#fde047"/>
+
+                        <rect x="40" y="80" width="36" height="28" rx="4" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+                        <rect x="55" y="80" width="6" height="28" fill="#f43f5e"/>
+
+                        <rect x="86" y="74" width="30" height="28" rx="4" fill="#9333ea" stroke="#6b21a8" stroke-width="1.5"/>
+                        <rect x="98" y="74" width="6" height="28" fill="#fbbf24"/>
+
+                        <!-- Santa Claus Body & Waving Hand -->
+                        <path d="M104,108 C104,76 148,74 152,108 Z" fill="#dc2626"/>
+                        <rect x="106" y="96" width="44" height="8" rx="2" fill="#1e293b"/>
+                        <rect x="124" y="94" width="10" height="12" rx="2" fill="#facc15"/>
+
+                        <!-- Waving Left Arm -->
+                        <path d="M144,82 L166,54" stroke="#dc2626" stroke-width="13" stroke-linecap="round"/>
+                        <circle cx="168" cy="51" r="7.5" fill="#dc2626"/>
+                        <circle cx="163" cy="57" r="6" fill="#ffffff"/>
+
+                        <!-- Santa Head, Hat, Beard & Glasses -->
+                        <circle cx="128" cy="64" r="16" fill="#fed7aa"/>
+                        <!-- Fluffy Beard -->
+                        <path d="M111,64 C108,84 120,94 129,94 C138,94 148,84 145,64 C140,72 116,72 111,64 Z" fill="#ffffff"/>
+                        <!-- Rosy Cheeks, Eyes & Smile -->
+                        <circle cx="123" cy="61" r="1.8" fill="#1e293b"/>
+                        <circle cx="134" cy="61" r="1.8" fill="#1e293b"/>
+                        <circle cx="120" cy="65" r="3" fill="#fda4af" opacity="0.75"/>
+                        <circle cx="137" cy="65" r="3" fill="#fda4af" opacity="0.75"/>
+                        <circle cx="128.5" cy="65" r="3.2" fill="#fb7185"/>
+                        <!-- Santa Hat -->
+                        <path d="M112,53 C114,34 138,30 148,44 L154,52 L112,53 Z" fill="#dc2626"/>
+                        <rect x="110" y="49" width="38" height="8" rx="4" fill="#ffffff"/>
+                        <circle cx="155" cy="52" r="5.5" fill="#ffffff"/>
+
+                        <!-- Main Red & Gold Sleigh Body -->
+                        <path d="M30,96 C32,135 60,152 118,152 L176,152 C192,152 204,134 202,114 C200,102 186,102 184,114 C182,124 166,126 154,116 C140,104 114,106 96,112 C68,120 46,102 30,96 Z" fill="url(#sleighRed)" stroke="url(#goldTrim)" stroke-width="5"/>
+
+                        <!-- Sleigh Wreath & Golden Bells -->
+                        <path d="M44,112 Q85,134 134,118" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+                        <circle cx="78" cy="124" r="6" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+                        <circle cx="90" cy="126" r="6" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+                        <path d="M78,116 L84,121 L90,116 L86,123 L82,123 Z" fill="#ef4444"/>
+
+                        <!-- Reins Connecting Santa to Reindeer -->
+                        <path d="M148,92 Q215,112 276,84" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+                        <path d="M148,96 Q255,118 356,74" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+
+                        <!-- Reindeer 1 (Back) -->
+                        <g transform="translate(245, 52)">
+                            <path d="M16,44 L8,64 M26,46 L22,68 M48,44 L56,64 M56,40 L68,56" stroke="#92400e" stroke-width="5.5" stroke-linecap="round"/>
+                            <ellipse cx="36" cy="38" rx="22" ry="13" fill="url(#reindeerFur)"/>
+                            <path d="M48,34 L56,16" stroke="url(#reindeerFur)" stroke-width="11" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="15" rx="11" ry="8" fill="url(#reindeerFur)"/>
+                            <circle cx="70" cy="15" r="3" fill="#1e293b"/>
+                            <circle cx="61" cy="13" r="1.8" fill="#1e293b"/>
+                            <!-- Antlers -->
+                            <path d="M55,8 L50,-6 M52,1 L46,-1 M60,8 L63,-6 M61,1 L67,-1" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Red Collar & Bell -->
+                            <path d="M46,24 L58,28" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+                            <circle cx="53" cy="29" r="3.5" fill="#facc15"/>
+                        </g>
+
+                        <!-- Reindeer 2 (Lead Rudolph with Glowing Red Nose) -->
+                        <g transform="translate(325, 40)">
+                            <path d="M16,44 L6,64 M26,46 L20,68 M48,44 L58,64 M56,40 L70,56" stroke="#92400e" stroke-width="5.5" stroke-linecap="round"/>
+                            <ellipse cx="36" cy="38" rx="23" ry="13.5" fill="url(#reindeerFur)"/>
+                            <path d="M48,34 L56,16" stroke="url(#reindeerFur)" stroke-width="11" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="15" rx="11.5" ry="8.5" fill="url(#reindeerFur)"/>
+                            <!-- Glowing Red Nose -->
+                            <circle cx="71" cy="15" r="3.8" fill="#ef4444"/>
+                            <circle cx="61" cy="13" r="1.8" fill="#1e293b"/>
+                            <!-- Antlers -->
+                            <path d="M55,8 L50,-6 M52,1 L46,-1 M60,8 L63,-6 M61,1 L67,-1" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Red Collar & Bell -->
+                            <path d="M46,24 L58,28" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+                            <circle cx="53" cy="29" r="3.8" fill="#facc15"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Header Sub-badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/30 border border-red-400/40 text-amber-200 text-sm sm:text-base font-medium tracking-wide shadow-inner">
+                <span>🎅</span>
+                <span id="badgeText">Santa has something special for you!</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 id="mainTitle" class="mt-5 font-christmas-title text-4xl sm:text-6xl md:text-7xl font-black tracking-wider gold-gradient-text leading-tight">
+                MERRY CHRISTMAS!
+            </h1>
+
+            <!-- Decorative Divider -->
+            <div class="flex items-center justify-center gap-3 my-5">
+                <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-amber-400/70"></span>
+                <span class="text-amber-300 text-xl">🎄</span>
+                <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-amber-400/70"></span>
+            </div>
+
+            <!-- Greeting Message -->
+            <div class="max-w-2xl mx-auto space-y-4">
+                <p id="greetingMainText" class="text-base sm:text-xl text-slate-100 leading-relaxed font-normal">
+                    May your life be filled with <span class="text-amber-300 font-semibold">love</span>, <span class="text-rose-300 font-semibold">happiness</span>, <span class="text-emerald-300 font-semibold">peace</span> and endless blessings. May this Christmas bring beautiful memories and a wonderful New Year!
+                </p>
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-950/50 via-amber-950/30 to-red-950/50 border border-amber-300/20">
+                    <p id="greetingQuoteText" class="font-christmas-script text-2xl sm:text-3xl text-amber-200 tracking-wide">
+                        “A little Christmas card, just for you: may every day of the coming year feel as warm as tonight.”
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Countdown Timer to December 25 -->
+            <div class="mt-8">
+                <p id="countdownLabel" class="text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-300/90 font-semibold mb-4">
+                    Countdown to Christmas Magic
+                </p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+                    <div class="rounded-2xl bg-slate-900/75 border border-amber-400/30 p-3 sm:p-4 shadow-lg backdrop-blur-md">
+                        <div id="days" class="text-2xl sm:text-4xl font-extrabold text-amber-300 tabular-nums">13</div>
+                        <div id="daysLabel" class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 mt-1 font-medium">Days</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/75 border border-amber-400/30 p-3 sm:p-4 shadow-lg backdrop-blur-md">
+                        <div id="hours" class="text-2xl sm:text-4xl font-extrabold text-rose-300 tabular-nums">08</div>
+                        <div id="hoursLabel" class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 mt-1 font-medium">Hours</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/75 border border-amber-400/30 p-3 sm:p-4 shadow-lg backdrop-blur-md">
+                        <div id="minutes" class="text-2xl sm:text-4xl font-extrabold text-emerald-300 tabular-nums">11</div>
+                        <div id="minLabel" class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 mt-1 font-medium">Min</div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/75 border border-amber-400/30 p-3 sm:p-4 shadow-lg backdrop-blur-md">
+                        <div id="seconds" class="text-2xl sm:text-4xl font-extrabold text-sky-300 tabular-nums">44</div>
+                        <div id="secLabel" class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 mt-1 font-medium">Sec</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Interactive Wish Generator Section -->
+        <section class="w-full rounded-3xl festive-glass p-6 sm:p-8 mb-8 text-center relative overflow-hidden">
+            <div id="cardTagline" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold uppercase tracking-widest mb-2">
+                Personalized Greeting Card
+            </div>
+            <h2 id="shareSectionTitle" class="font-christmas-title text-2xl sm:text-3xl font-bold text-amber-200 tracking-wide mb-5">
+                SHARE THE MAGIC OF CHRISTMAS
+            </h2>
+
+            <!-- Input & Action Form -->
+            <form id="wishForm" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mb-6">
+                <input
+                    type="text"
+                    id="userNameInput"
+                    maxlength="40"
+                    placeholder="Enter Your Name"
+                    aria-label="Enter Your Name"
+                    class="flex-1 px-5 py-3.5 rounded-2xl bg-slate-950/70 border border-amber-300/35 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition text-base"
+                />
+                <button
+                    type="submit"
+                    id="createWishBtn"
+                    class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold shadow-lg shadow-red-900/40 active:scale-95 transition cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                    <span>✨ Create Wish</span>
+                </button>
+            </form>
+
+            <!-- Generated Wish Display Area -->
+            <div id="wishCardContainer" class="max-w-xl mx-auto rounded-2xl p-6 bg-gradient-to-br from-slate-900/85 via-red-950/45 to-slate-900/85 border border-amber-300/30 transition-all duration-500">
+                <p id="wishPlaceholder" class="text-slate-300/85 italic text-base sm:text-lg">
+                    Your Christmas wish will appear here.
+                </p>
+
+                <div id="personalizedWishContent" class="hidden space-y-4">
+                    <div class="text-3xl">🎄✨🎁</div>
+                    <h3 id="wishHeadingLine" class="font-christmas-script text-3xl sm:text-4xl text-amber-300">
+                        Warmest Christmas Wishes from <span id="displayUserName" class="underline decoration-amber-400/50"></span>!
+                    </h3>
+                    <p id="displayWishBody" class="text-slate-100 text-sm sm:text-base leading-relaxed">
+                        May the magic of Christmas fill your home with joy, your heart with love, and your life with laughter. Wishing you and your loved ones a sparkling holiday season and a joyful New Year!
+                    </p>
+                    <div class="pt-3 space-y-3">
+                        <!-- Social Share Buttons: WhatsApp, Facebook, Instagram, Copy Link -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <!-- WhatsApp Share -->
+                            <button
+                                type="button"
+                                id="shareWhatsappBtn"
+                                class="px-3 py-2.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                            >
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                                </svg>
+                                <span>WhatsApp</span>
+                            </button>
+
+                            <!-- Facebook Share -->
+                            <button
+                                type="button"
+                                id="shareFacebookBtn"
+                                class="px-3 py-2.5 rounded-xl bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/40 text-blue-200 text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                            >
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                                </svg>
+                                <span>Facebook</span>
+                            </button>
+
+                            <!-- Instagram Share -->
+                            <button
+                                type="button"
+                                id="shareInstagramBtn"
+                                class="px-3 py-2.5 rounded-xl bg-pink-600/25 hover:bg-pink-600/40 border border-pink-400/40 text-pink-200 text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                            >
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                <span>Instagram</span>
+                            </button>
+
+                            <!-- Copy Link -->
+                            <button
+                                type="button"
+                                id="copyLinkBtn"
+                                class="px-3 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                            >
+                                <svg class="w-4 h-4 fill-none stroke-current stroke-2 shrink-0" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                                </svg>
+                                <span id="copyLinkLabel">Copy Link</span>
+                            </button>
+                        </div>
+
+                        <!-- New Blessing Button -->
+                        <div class="flex justify-center">
+                            <button
+                                type="button"
+                                id="newQuoteBtn"
+                                class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-slate-200 text-sm font-medium transition cursor-pointer"
+                            >
+                                🔄 New Blessing
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Floating / Clickable Festive Gift & Emoji Garden -->
+        <section class="w-full rounded-3xl festive-glass p-6 sm:p-8 mb-8 text-center">
+            <p id="emojiHintText" class="text-xs sm:text-sm uppercase tracking-widest text-amber-200/80 mb-4 font-semibold">
+                Tap any holiday gift or charm for a festive surprise!
+            </p>
+            <div id="emojiGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                <!-- Populated by JS with the exact festive emojis -->
+            </div>
+        </section>
+
+        <!-- Toast Notification Box (Replaces alert) -->
+        <div id="festiveToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/60 text-amber-200 text-sm sm:text-base font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 max-w-[90vw] text-center">
+            <span id="toastIcon">🎁</span>
+            <span id="toastMessage">Magic unlocked!</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 text-slate-300/90 text-sm sm:text-base font-medium tracking-wide">
+            <p class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10">
+                <span id="footerText">Made with Love – Spread Happiness</span>
+                <span class="text-rose-400 animate-pulse">❤️</span>
+            </p>
+        </footer>
+
+        <!-- WhatsApp Status / Facebook & Instagram Story Card Section -->
+        <section class="w-full max-w-md mx-auto mt-6 rounded-3xl festive-glass p-5 sm:p-6 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-3">
+                <span>📲</span>
+                <span>WhatsApp Status &amp; Story Card</span>
+            </div>
+
+            <!-- Story Preview Card (9:16 Vertical Story Aesthetic) -->
+            <div id="storyCardPreview" class="relative mx-auto w-full max-w-[320px] rounded-2xl overflow-hidden border-2 border-amber-300/50 shadow-[0_15px_40px_rgba(0,0,0,0.65)] bg-gradient-to-b from-[#0f2952] via-[#1c4b82] to-[#0b1936] p-3 flex flex-col items-center justify-between">
+                <!-- Original Uploaded Christmas Poster Image -->
+                <div class="relative w-full rounded-xl overflow-hidden border border-amber-300/40 shadow-lg bg-slate-900">
+                    <img
+                        id="storyOriginalImg"
+                        src="1000611377.png"
+                        alt="Merry Christmas & Happy New Year Family Greeting Card"
+                        class="w-full h-auto object-cover block"
+                        onerror="this.classList.add('hidden'); document.getElementById('storyFallbackPoster').classList.remove('hidden');"
+                    />
+
+                    <!-- High-Detail Poster Fallback if local file path is blocked in sandbox preview -->
+                    <div id="storyFallbackPoster" class="hidden relative w-full aspect-[9/16] bg-gradient-to-b from-[#071947] via-[#12469c] to-[#dceeff] flex flex-col items-center justify-between p-4 text-center overflow-hidden">
+                        <div class="mt-2">
+                            <p class="font-christmas-script text-4xl text-red-500 drop-shadow-[0_2px_2px_rgba(255,255,255,0.95)] leading-none">Merry</p>
+                            <p class="font-christmas-title text-3xl font-black text-amber-300 drop-shadow-[0_3px_6px_rgba(153,27,27,0.95)] tracking-wide">Christmas</p>
+                            <p class="text-[11px] font-semibold text-white mt-1.5 drop-shadow">May the joy of <span class="text-yellow-300">Christmas</span> fill your heart with love, <span class="text-yellow-300">peace</span> and <span class="text-yellow-300">happiness!</span></p>
+                        </div>
+
+                        <div class="my-1 text-6xl drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]">🎅🛷🦌✨</div>
+
+                        <div class="w-full rounded-xl bg-white/90 backdrop-blur-sm p-2.5 shadow-md border border-sky-200">
+                            <p class="text-xs font-bold text-slate-900">Wishing you and your family a</p>
+                            <p class="font-christmas-script text-2xl text-red-600 font-bold leading-tight">Merry Christmas</p>
+                            <p class="text-xs font-extrabold text-slate-900">and a Happy New Year!</p>
+                            <div class="mt-1.5 py-1 px-2 rounded-lg bg-red-600 text-white text-[10px] font-bold">
+                                Spread Love, Share Happiness and Make the World Brighter!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Button to Pick Original Photo directly from Phone Gallery if needed -->
+                    <label for="uploadStoryPhotoInput" class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 text-amber-200 border border-amber-300/40 text-[11px] font-semibold cursor-pointer backdrop-blur-md shadow flex items-center gap-1 transition">
+                        <span>🖼️</span>
+                        <span>Change Pic</span>
+                    </label>
+                    <input type="file" id="uploadStoryPhotoInput" accept="image/*" class="hidden" />
+                </div>
+
+                <!-- Hindi/Hinglish Family Christmas Greeting Text -->
+                <div class="w-full mt-2.5 rounded-xl bg-red-950/80 border border-amber-300/35 px-3 py-2.5 text-center shadow-lg">
+                    <p id="storyGreetingSubtext" class="text-xs sm:text-sm font-bold text-white leading-snug">
+                        “Aapko &amp; Aapki Family ko Christmas ki Dher Saari Shubhkamnayein!” ✨🎁
+                    </p>
+                    <p id="storySenderTag" class="text-[11px] text-amber-200/90 mt-1 font-medium">
+                        — Warm Wishes from Secret Santa ❤️
+                    </p>
+                </div>
+            </div>
+
+            <!-- Direct Status / Story Action Buttons -->
+            <div class="mt-5 space-y-2.5 max-w-[320px] mx-auto">
+                <!-- Direct WhatsApp Status / Share Button -->
+                <button
+                    type="button"
+                    id="directWhatsappStatusBtn"
+                    class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-bold text-sm shadow-lg shadow-emerald-950/50 active:scale-95 transition cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                    </svg>
+                    <span>Post on WhatsApp Status</span>
+                </button>
+
+                <!-- Direct Facebook & Instagram Story Row -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button
+                        type="button"
+                        id="directFbStoryBtn"
+                        class="py-2.5 px-3 rounded-xl bg-blue-600/30 hover:bg-blue-600/45 border border-blue-400/45 text-blue-100 font-semibold text-xs sm:text-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
+                    >
+                        <span>📘</span>
+                        <span>FB Story</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="directInstaStoryBtn"
+                        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-pink-600/35 to-purple-600/35 hover:from-pink-600/50 hover:to-purple-600/50 border border-pink-400/45 text-pink-100 font-semibold text-xs sm:text-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
+                    >
+                        <span>📸</span>
+                        <span>Insta Story</span>
+                    </button>
+                </div>
+
+                <!-- Download Story Card Image -->
+                <button
+                    type="button"
+                    id="downloadStoryCardBtn"
+                    class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/35 text-amber-200 font-medium text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                    <span>⬇️</span>
+                    <span>Save Story Photo to Gallery</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Language State & Translations (English, Hindi, Spanish, Portuguese, Malayalam, Tamil)
+        let currentLang = 'en';
+        const translations = {
+            en: {
+                name: 'English',
+                soundPlay: 'Jingle Bells',
+                soundPause: 'Playing 🔔',
+                badge: 'Santa has something special for you!',
+                title: 'MERRY CHRISTMAS!',
+                greetingMain: 'May your life be filled with <span class="text-amber-300 font-semibold">love</span>, <span class="text-rose-300 font-semibold">happiness</span>, <span class="text-emerald-300 font-semibold">peace</span> and endless blessings. May this Christmas bring beautiful memories and a wonderful New Year!',
+                greetingQuote: '“A little Christmas card, just for you: may every day of the coming year feel as warm as tonight.”',
+                countdown: 'Countdown to Christmas Magic',
+                christmasToday: "🎉 IT'S CHRISTMAS DAY! MERRY CHRISTMAS! 🎉",
+                days: 'Days',
+                hours: 'Hours',
+                min: 'Min',
+                sec: 'Sec',
+                cardTagline: 'Personalized Greeting Card',
+                shareTitle: 'SHARE THE MAGIC OF CHRISTMAS',
+                placeholderInput: 'Enter Your Name',
+                createBtn: '✨ Create Wish',
+                wishPlaceholder: 'Your Christmas wish will appear here.',
+                copyLinkBtn: 'Copy Link',
+                newQuoteBtn: '🔄 New Blessing',
+                emojiHint: 'Tap any holiday gift or charm for a festive surprise!',
+                footer: 'Made with Love – Spread Happiness',
+                defaultSender: 'Your Secret Santa',
+                toastCreated: (n) => `Personalized Christmas card created for ${n}!`,
+                toastCopied: 'Link & wish copied! Ready to share!',
+                toastInsta: 'Wish & link copied! Opening Instagram to paste & share...',
+                toastLang: 'Language switched to English',
+                toastMusicOn: 'Jingle Bells melody playing!',
+                toastMusicOff: 'Jingle Bells paused',
+                copyHeading: (s) => `🎄 MERRY CHRISTMAS! 🎄\nWarmest Christmas Wishes from ${s}!`,
+                wishHeadingHtml: (s) => `Warmest Christmas Wishes from <span id="displayUserName" class="underline decoration-amber-400/50">${s}</span>!`,
+                surprises: {
+                    '❄️': 'A gentle winter snowflake brings peace & calm to your soul!',
+                    '🎁': 'Surprise Gift Unlocked: Endless joy & prosperity in the New Year!',
+                    '🎀': 'Wrapped with love: May all your dreams tie together beautifully!',
+                    '❤️': 'Sending warm Christmas love to you and everyone you cherish!',
+                    '⭐': 'A shining Christmas star guides your path to success & happiness!'
+                },
+                blessings: [
+                    "May the magic of Christmas fill your home with joy, your heart with love, and your life with laughter. Wishing you and your loved ones a sparkling holiday season and a joyful New Year!",
+                    "May every candle glow softly, every bell ring brightly, and every moment of this Christmas bring you peace, warmth, and endless happiness!",
+                    "Sending you a sleigh full of warm hugs, cozy winter nights, sweet memories, and brightest blessings for a truly magical Christmas and New Year!",
+                    "May the wonder of this festive season stay with you all year round, turning ordinary days into golden memories filled with love and cheer!"
+                ]
+            },
+            hi: {
+                name: 'हिन्दी (Hindi)',
+                soundPlay: 'जिंगल बेल्स',
+                soundPause: 'बज रहा है 🔔',
+                badge: 'सांता के पास आपके लिए कुछ खास है!',
+                title: 'मेरी क्रिसमस!',
+                greetingMain: 'आपका जीवन <span class="text-amber-300 font-semibold">प्यार</span>, <span class="text-rose-300 font-semibold">खुशियों</span>, <span class="text-emerald-300 font-semibold">शांति</span> और अनंत आशीर्वाद से भरा रहे। यह क्रिसमस आपके लिए खूबसूरत यादें और शानदार नया साल लेकर आए!',
+                greetingQuote: '“सिर्फ आपके लिए एक छोटा सा क्रिसमस कार्ड: आने वाले साल का हर दिन आज की रात जैसा खुशनुमा और गर्मजोशी भरा हो।”',
+                countdown: 'क्रिसमस के जादू की उल्टी गिनती',
+                christmasToday: '🎉 आज क्रिसमस है! मेरी क्रिसमस! 🎉',
+                days: 'दिन',
+                hours: 'घंटे',
+                min: 'मिनट',
+                sec: 'सेकंड',
+                cardTagline: 'व्यक्तिगत ग्रीटिंग कार्ड',
+                shareTitle: 'क्रिसमस का जादू साझा करें',
+                placeholderInput: 'अपना नाम लिखें',
+                createBtn: '✨ शुभकामना बनाएं',
+                wishPlaceholder: 'आपकी क्रिसमस शुभकामना यहाँ दिखाई देगी।',
+                copyLinkBtn: 'लिंक कॉपी करें',
+                newQuoteBtn: '🔄 नया आशीर्वाद',
+                emojiHint: 'खास सरप्राइज के लिए किसी भी उपहार या आइकन पर टैप करें!',
+                footer: 'प्यार से बनाया गया – खुशियाँ फैलाएं',
+                defaultSender: 'आपका सीक्रेट सांता',
+                toastCreated: (n) => `${n} के लिए क्रिसमस कार्ड तैयार है!`,
+                toastCopied: 'लिंक और शुभकामना कॉपी हो गई! अब शेयर करें!',
+                toastInsta: 'शुभकामना कॉपी हो गई! पेस्ट करने के लिए Instagram खुल रहा है...',
+                toastLang: 'भाषा हिन्दी में बदल दी गई है',
+                toastMusicOn: 'जिंगल बेल्स संगीत शुरू हो गया!',
+                toastMusicOff: 'संगीत बंद किया गया',
+                copyHeading: (s) => `🎄 मेरी क्रिसमस! 🎄\n${s} की ओर से क्रिसमस की हार्दिक शुभकामनाएँ!`,
+                wishHeadingHtml: (s) => `<span id="displayUserName" class="underline decoration-amber-400/50">${s}</span> की ओर से क्रिसमस की हार्दिक शुभकामनाएँ!`,
+                surprises: {
+                    '❄️': 'सर्दियों की यह प्यारी बर्फीली बूंद आपके जीवन में शांति लाए!',
+                    '🎁': 'सरप्राइज गिफ्ट: नए साल में आपको ढेर सारी खुशियाँ और तरक्की मिले!',
+                    '🎀': 'प्यार में लिपटा उपहार: आपके सभी सपने खूबसूरती से पूरे हों!',
+                    '❤️': 'आपको और आपके अपनों को क्रिसमस का ढेर सारा प्यार!',
+                    '⭐': 'चमकता क्रिसमस सितारा आपको हमेशा सफलता और खुशी की राह दिखाए!'
+                },
+                blessings: [
+                    "क्रिसमस का यह जादू आपके घर को खुशियों से, आपके दिल को प्यार से और आपके जीवन को हँसी से भर दे। आपको और आपके परिवार को क्रिसमस और नए साल की ढेरों शुभकामनाएँ!",
+                    "हर मोमबत्ती रोशनी फैलाए, हर घंटी मधुर संगीत सुनाए, और इस क्रिसमस का हर पल आपके जीवन में शांति और खुशियाँ लेकर आए!",
+                    "सांता की स्लेज भरकर ढेर सारा प्यार, मीठी यादें और उज्ज्वल आशीर्वाद आपके लिए भेज रहे हैं। मेरी क्रिसमस और नव वर्ष मंगलमय हो!",
+                    "इस त्योहार की चमक पूरे साल आपके साथ बनी रहे और आपके हर साधारण दिन को सुनहरी यादों में बदल दे!"
+                ]
+            },
+            es: {
+                name: 'Español (Spanish)',
+                soundPlay: 'Cascabeles',
+                soundPause: 'Sonando 🔔',
+                badge: '¡Papá Noel tiene algo especial para ti!',
+                title: '¡FELIZ NAVIDAD!',
+                greetingMain: 'Que tu vida se llene de <span class="text-amber-300 font-semibold">amor</span>, <span class="text-rose-300 font-semibold">felicidad</span>, <span class="text-emerald-300 font-semibold">paz</span> y bendiciones infinitas. ¡Que esta Navidad te traiga hermosos recuerdos y un maravilloso Año Nuevo!',
+                greetingQuote: '“Una pequeña tarjeta de Navidad, solo para ti: que cada día del próximo año se sienta tan cálido como esta noche.”',
+                countdown: 'Cuenta regresiva para la magia navideña',
+                christmasToday: '🎉 ¡HOY ES NAVIDAD! ¡FELIZ NAVIDAD! 🎉',
+                days: 'Días',
+                hours: 'Horas',
+                min: 'Min',
+                sec: 'Seg',
+                cardTagline: 'Tarjeta de felicitación personalizada',
+                shareTitle: 'COMPARTE LA MAGIA DE LA NAVIDAD',
+                placeholderInput: 'Escribe tu nombre',
+                createBtn: '✨ Crear deseo',
+                wishPlaceholder: 'Tu deseo de Navidad aparecerá aquí.',
+                copyLinkBtn: 'Copiar enlace',
+                newQuoteBtn: '🔄 Nueva bendición',
+                emojiHint: '¡Toca cualquier regalo o adorno para una sorpresa festiva!',
+                footer: 'Hecho con Amor – Comparte Felicidad',
+                defaultSender: 'Tu Amigo Secreto',
+                toastCreated: (n) => `¡Tarjeta navideña creada para ${n}!`,
+                toastCopied: '¡Enlace y deseo copiados! ¡Listo para compartir!',
+                toastInsta: '¡Deseo copiado! Abriendo Instagram para pegar y compartir...',
+                toastLang: 'Idioma cambiado a Español',
+                toastMusicOn: '¡Sonando melodía navideña!',
+                toastMusicOff: 'Música pausada',
+                copyHeading: (s) => `🎄 ¡FELIZ NAVIDAD! 🎄\n¡Los mejores deseos navideños de parte de ${s}!`,
+                wishHeadingHtml: (s) => `¡Los mejores deseos navideños de <span id="displayUserName" class="underline decoration-amber-400/50">${s}</span>!`,
+                surprises: {
+                    '❄️': '¡Un suave copo de nieve trae paz y calma a tu alma!',
+                    '🎁': '¡Regalo sorpresa: alegría y prosperidad infinitas en el Año Nuevo!',
+                    '🎀': 'Envuelto con amor: ¡que todos tus sueños se hagan realidad!',
+                    '❤️': '¡Enviando cálido amor navideño para ti y tus seres queridos!',
+                    '⭐': '¡Una estrella brillante guía tu camino hacia el éxito y la felicidad!'
+                },
+                blessings: [
+                    "Que la magia de la Navidad llene tu hogar de alegría, tu corazón de amor y tu vida de risas. ¡Te deseo a ti y a tus seres queridos unas fiestas radiantes y un feliz Año Nuevo!",
+                    "¡Que cada vela brille suavemente, cada campana suene con alegría y cada momento de esta Navidad te traiga paz y felicidad!",
+                    "¡Te envío un trineo lleno de abrazos cálidos, dulces recuerdos y las mejores bendiciones para una Navidad verdaderamente mágica!",
+                    "¡Que la maravilla de estas fiestas te acompañe todo el año, convirtiendo cada día en un recuerdo dorado lleno de amor!"
+                ]
+            },
+            pt: {
+                name: 'Português',
+                soundPlay: 'Sinos de Natal',
+                soundPause: 'Tocando 🔔',
+                badge: 'O Papai Noel tem algo especial para você!',
+                title: 'FELIZ NATAL!',
+                greetingMain: 'Que sua vida seja preenchida com <span class="text-amber-300 font-semibold">amor</span>, <span class="text-rose-300 font-semibold">felicidade</span>, <span class="text-emerald-300 font-semibold">paz</span> e bênçãos sem fim. Que este Natal traga lindas memórias e um maravilhoso Ano Novo!',
+                greetingQuote: '“Um pequeno cartão de Natal, só para você: que cada dia do próximo ano seja tão acolhedor quanto esta noite.”',
+                countdown: 'Contagem regressiva para a magia do Natal',
+                christmasToday: '🎉 É NATAL! FELIZ NATAL! 🎉',
+                days: 'Dias',
+                hours: 'Horas',
+                min: 'Min',
+                sec: 'Seg',
+                cardTagline: 'Cartão de Natal Personalizado',
+                shareTitle: 'COMPARTILHE A MAGIA DO NATAL',
+                placeholderInput: 'Digite seu nome',
+                createBtn: '✨ Criar mensagem',
+                wishPlaceholder: 'Sua mensagem de Natal aparecerá aqui.',
+                copyLinkBtn: 'Copiar link',
+                newQuoteBtn: '🔄 Nova bênção',
+                emojiHint: 'Toque em qualquer presente ou enfeite para uma surpresa!',
+                footer: 'Feito com Amor – Espalhe Felicidade',
+                defaultSender: 'Seu Amigo Secreto',
+                toastCreated: (n) => `Cartão de Natal criado para ${n}!`,
+                toastCopied: 'Link e mensagem copiados! Pronto para compartilhar!',
+                toastInsta: 'Mensagem copiada! Abrindo Instagram para colar e compartilhar...',
+                toastLang: 'Idioma alterado para Português',
+                toastMusicOn: 'Tocando melodia de Natal!',
+                toastMusicOff: 'Música pausada',
+                copyHeading: (s) => `🎄 FELIZ NATAL! 🎄\nCarinhosos votos de Natal de ${s}!`,
+                wishHeadingHtml: (s) => `Carinhosos votos de Natal de <span id="displayUserName" class="underline decoration-amber-400/50">${s}</span>!`,
+                surprises: {
+                    '❄️': 'Um suave floco de neve traz paz e tranquilidade para sua alma!',
+                    '🎁': 'Presente surpresa: alegria e prosperidade sem fim no Ano Novo!',
+                    '🎀': 'Embrulhado com amor: que todos os seus sonhos se realizem!',
+                    '❤️': 'Enviando muito amor natalino para você e sua família!',
+                    '⭐': 'Uma estrela brilhante guia seu caminho para o sucesso e felicidade!'
+                },
+                blessings: [
+                    "Que a magia do Natal encha sua casa de alegria, seu coração de amor e sua vida de risos. Desejo a você e sua família um lindo Natal e um próspero Ano Novo!",
+                    "Que cada vela brilhe suavemente, cada sino toque alegremente e cada momento deste Natal traga paz e felicidade infinita!",
+                    "Enviando um trenó cheio de abraços calorosos, doces memórias e bênçãos iluminadas para um Natal verdadeiramente mágico!",
+                    "Que o encanto desta época festiva permaneça com você durante todo o ano, transformando dias comuns em memórias douradas!"
+                ]
+            },
+            ml: {
+                name: 'മലയാളം (Malayalam)',
+                soundPlay: 'ജിംഗിൾ ബെൽസ്',
+                soundPause: 'കേൾക്കുന്നു 🔔',
+                badge: 'സാന്താക്ലോസിന് നിങ്ങൾക്കായി ഒരു പ്രത്യേക സമ്മാനമുണ്ട്!',
+                title: 'മെറി ക്രിസ്മസ്!',
+                greetingMain: 'നിങ്ങളുടെ ജീവിതം <span class="text-amber-300 font-semibold">സ്നേഹവും</span>, <span class="text-rose-300 font-semibold">സന്തോഷവും</span>, <span class="text-emerald-300 font-semibold">സമാധാനവും</span> അനുഗ്രഹങ്ങളും കൊണ്ട് നിറയട്ടെ. ഈ ക്രിസ്മസ് മനോഹരമായ ഓർമ്മകളും പുതുവത്സരവും നൽകട്ടെ!',
+                greetingQuote: '“നിങ്ങൾക്കായി ഒരു ചെറിയ ക്രിസ്മസ് കാർഡ്: വരാനിരിക്കുന്ന വർഷത്തിലെ ഓരോ ദിവസവും ഇന്നത്തെ രാത്രി പോലെ ഊഷ്മളമായിരിക്കട്ടെ.”',
+                countdown: 'ക്രിസ്മസ് വിസ്മയത്തിലേക്കുള്ള കൗണ്ട്ഡൗൺ',
+                christmasToday: '🎉 ഇന്ന് ക്രിസ്മസ് ആണ്! മെറി ക്രിസ്മസ്! 🎉',
+                days: 'ദിവസം',
+                hours: 'മണിക്കൂർ',
+                min: 'മിനിറ്റ്',
+                sec: 'സെക്കൻഡ്',
+                cardTagline: 'വ്യക്തിഗത ആശംസാ കാർഡ്',
+                shareTitle: 'ക്രിസ്മസ് സന്തോഷം പങ്കിടൂ',
+                placeholderInput: 'നിങ്ങളുടെ പേര് നൽകുക',
+                createBtn: '✨ ആശംസ തയ്യാറാക്കൂ',
+                wishPlaceholder: 'നിങ്ങളുടെ ക്രിസ്മസ് ആശംസ ഇവിടെ കാണാം.',
+                copyLinkBtn: 'ലിങ്ക് കോപ്പി',
+                newQuoteBtn: '🔄 പുതിയ ആശംസ',
+                emojiHint: 'ഒരു പ്രത്യേക സർപ്രൈസിനായി ഏതെങ്കിലും സമ്മാനത്തിൽ തൊടുക!',
+                footer: 'സ്നേഹത്തോടെ നിർമ്മിച്ചത് – സന്തോഷം പകരൂ',
+                defaultSender: 'നിങ്ങളുടെ സീക്രട്ട് സാന്ത',
+                toastCreated: (n) => `${n}-നുള്ള ക്രിസ്മസ് കാർഡ് തയ്യാറായി!`,
+                toastCopied: 'ലിങ്കും ആശംസയും കോപ്പി ചെയ്തു!',
+                toastInsta: 'ആശംസ കോപ്പി ചെയ്തു! Instagram തുറക്കുന്നു...',
+                toastLang: 'ഭാഷ മലയാളത്തിലേക്ക് മാറ്റി',
+                toastMusicOn: 'ജിംഗിൾ ബെൽസ് സംഗീതം ആരംഭിച്ചു!',
+                toastMusicOff: 'സംഗീതം നിർത്തി',
+                copyHeading: (s) => `🎄 മെറി ക്രിസ്മസ്! 🎄\n${s} നേരുന്ന ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് ആശംസകൾ!`,
+                wishHeadingHtml: (s) => `<span id="displayUserName" class="underline decoration-amber-400/50">${s}</span> നേരുന്ന ക്രിസ്മസ് ആശംസകൾ!`,
+                surprises: {
+                    '❄️': 'മഞ്ഞുകണങ്ങൾ നിങ്ങളുടെ മനസ്സിന് ശാന്തിയും സമാധാനവും നൽകട്ടെ!',
+                    '🎁': 'സർപ്രൈസ് സമ്മാനം: പുതുവർഷത്തിൽ സന്തോഷവും ഐശ്വര്യവും ഉണ്ടാകട്ടെ!',
+                    '🎀': 'സ്നേഹത്തോടെ പൊതിഞ്ഞ സമ്മാനം: നിങ്ങളുടെ എല്ലാ സ്വപ്നങ്ങളും പൂവണിയട്ടെ!',
+                    '❤️': 'നിങ്ങൾക്കും പ്രിയപ്പെട്ടവർക്കും ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് സ്നേഹം!',
+                    '⭐': 'തിളങ്ങുന്ന ക്രിസ്മസ് നക്ഷത്രം നിങ്ങൾക്ക് വിജയത്തിലേക്കുള്ള വഴി കാട്ടട്ടെ!'
+                },
+                blessings: [
+                    "ക്രിസ്മസിന്റെ മാന്ത്രികത നിങ്ങളുടെ വീടിനെ സന്തോഷം കൊണ്ടും ഹൃദയത്തെ സ്നേഹം കൊണ്ടും നിറയ്ക്കട്ടെ. നിങ്ങൾക്കും കുടുംബത്തിനും സന്തോഷകരമായ ക്രിസ്മസും പുതുവത്സരവും നേരുന്നു!",
+                    "ഓരോ മെഴുകുതിരിയും പ്രകാശം പരത്തട്ടെ, ഓരോ മണിയും മധുരമായി മുഴങ്ങട്ടെ, ഈ ക്രിസ്മസ് നിങ്ങൾക്ക് സമാധാനവും സന്തോഷവും നൽകട്ടെ!",
+                    "സ്നേഹവും മധുരമുള്ള ഓർമ്മകളും അനുഗ്രഹങ്ങളും നിറഞ്ഞ ഒരു മാന്ത്രിക ക്രിസ്മസും പുതുവത്സരവും ആശംസിക്കുന്നു!",
+                    "ഈ ആഘോഷത്തിന്റെ തിളക്കം വർഷം മുഴുവൻ നിങ്ങളോടൊപ്പം ഉണ്ടായിരിക്കട്ടെ!"
+                ]
+            },
+            ta: {
+                name: 'தமிழ் (Tamil)',
+                soundPlay: 'ஜிங்கிள் பெல்ஸ்',
+                soundPause: 'ஒலிக்கிறது 🔔',
+                badge: 'சாண்டாவிடம் உங்களுக்காக ஒரு சிறப்பு பரிசு உள்ளது!',
+                title: 'மெர்ரி கிறிஸ்துமஸ்!',
+                greetingMain: 'உங்கள் வாழ்க்கை <span class="text-amber-300 font-semibold">அன்பு</span>, <span class="text-rose-300 font-semibold">மகிழ்ச்சி</span>, <span class="text-emerald-300 font-semibold">அமைதி</span> மற்றும் எல்லையற்ற ஆசீர்வாதங்களால் நிறையட்டும். இந்த கிறிஸ்துமஸ் இனிய நினைவுகளையும் சிறப்பான புத்தாண்டையும் தரட்டும்!',
+                greetingQuote: '“உங்களுக்கான ஒரு சிறிய கிறிஸ்துமஸ் வாழ்த்து அட்டை: வரும் ஆண்டின் ஒவ்வொரு நாளும் இன்றைய இரவைப் போல இனிமையாக இருக்கட்டும்.”',
+                countdown: 'கிறிஸ்துமஸ் கொண்டாட்டத்திற்கான நேரக் கணிப்பு',
+                christmasToday: '🎉 இன்று கிறிஸ்துமஸ்! மெர்ரி கிறிஸ்துமஸ்! 🎉',
+                days: 'நாட்கள்',
+                hours: 'மணி',
+                min: 'நிமிடம்',
+                sec: 'வினாடி',
+                cardTagline: 'பிரத்யேக வாழ்த்து அட்டை',
+                shareTitle: 'கிறிஸ்துமஸ் மகிழ்ச்சியைப் பகிருங்கள்',
+                placeholderInput: 'உங்கள் பெயரை உள்ளிடவும்',
+                createBtn: '✨ வாழ்த்து உருவாக்கு',
+                wishPlaceholder: 'உங்கள் கிறிஸ்துமஸ் வாழ்த்து இங்கே தோன்றும்.',
+                copyLinkBtn: 'இணைப்பை நகலெடு',
+                newQuoteBtn: '🔄 புதிய வாழ்த்து',
+                emojiHint: 'சிறப்பு ஆச்சரியத்திற்கு ஏதேனும் பரிசு அல்லது சின்னத்தைத் தொடவும்!',
+                footer: 'அன்புடன் உருவாக்கப்பட்டது – மகிழ்ச்சியைப் பரப்புங்கள்',
+                defaultSender: 'உங்கள் ரகசிய சாண்டா',
+                toastCreated: (n) => `${n} அவர்களுக்கான கிறிஸ்துமஸ் அட்டை தயார்!`,
+                toastCopied: 'இணைப்பும் வாழ்த்தும் நகலெடுக்கப்பட்டது!',
+                toastInsta: 'வாழ்த்து நகலெடுக்கப்பட்டது! Instagram திறக்கிறது...',
+                toastLang: 'மொழி தமிழுக்கு மாற்றப்பட்டது',
+                toastMusicOn: 'ஜிங்கிள் பெல்ஸ் இசை ஒலிக்கிறது!',
+                toastMusicOff: 'இசை நிறுத்தப்பட்டது',
+                copyHeading: (s) => `🎄 மெர்ரி கிறிஸ்துமஸ்! 🎄\n${s} வழங்கும் இனிய கிறிஸ்துமஸ் நல்வாழ்த்துக்கள்!`,
+                wishHeadingHtml: (s) => `<span id="displayUserName" class="underline decoration-amber-400/50">${s}</span> வழங்கும் இனிய கிறிஸ்துமஸ் நல்வாழ்த்துக்கள்!`,
+                surprises: {
+                    '❄️': 'குளிர்கால பனித்துளி உங்கள் மனதிற்கு அமைதியையும் சாந்தியையும் தரட்டும்!',
+                    '🎁': 'ஆச்சரியப் பரிசு: புத்தாண்டில் எல்லையற்ற மகிழ்ச்சியும் வளமும் பெருகட்டும்!',
+                    '🎀': 'அன்பால் கட்டப்பட்ட பரிசு: உங்கள் கனவுகள் அனைத்தும் அழகாக நனவாகட்டும்!',
+                    '❤️': 'உங்களுக்கும் உங்கள் அன்புக்குரியவர்களுக்கும் இனிய கிறிஸ்துமஸ் அன்பு வாழ்த்துக்கள்!',
+                    '⭐': 'ஒளிரும் கிறிஸ்துமஸ் நட்சத்திரம் உங்கள் வெற்றிக்கும் மகிழ்ச்சிக்கும் வழிகாட்டட்டும்!'
+                },
+                blessings: [
+                    "கிறிஸ்துமஸ் மாயாஜாலம் உங்கள் இல்லத்தை மகிழ்ச்சியாலும், இதயத்தை அன்பாலும் நிரப்பட்டும். உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் இனிய கிறிஸ்துமஸ் மற்றும் புத்தாண்டு நல்வாழ்த்துக்கள்!",
+                    "ஒவ்வொரு மெழுகுவர்த்தியும் ஒளி வீசட்டும், ஒவ்வொரு மணியும் இனிமையாக ஒலிக்கட்டும், இந்த கிறிஸ்துமஸ் உங்களுக்கு அமைதியையும் மகிழ்ச்சியையும் தரட்டும்!",
+                    "அன்பான அரவணைப்புகள், இனிய நினைவுகள் மற்றும் பிரகாசமான ஆசீர்வாதங்களுடன் இனிய கிறிஸ்துமஸ் மற்றும் புத்தாண்டு வாழ்த்துக்கள்!",
+                    "இந்த பண்டிகையின் மகிழ்ச்சி ஆண்டு முழுவதும் உங்களுடன் நிலைத்திருக்கட்டும்!"
+                ]
+            }
+        };
+
+        // 1. Twinkling Starfield Generator
+        (function initStars() {
+            const starfield = document.getElementById('starfield');
+            const starCount = window.innerWidth < 640 ? 45 : 85;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 75}%`;
+                star.style.setProperty('--duration', `${2 + Math.random() * 3.5}s`);
+                star.style.setProperty('--delay', `${Math.random() * 3}s`);
+                starfield.appendChild(star);
+            }
+        })();
+
+        // 2. Top String Lights Generator
+        (function initLights() {
+            const container = document.getElementById('stringLights');
+            const colors = ['#ef4444', '#fbbf24', '#22c55e', '#38bdf8', '#f43f5e', '#a855f7'];
+            const count = window.innerWidth < 640 ? 7 : 15;
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('span');
+                const color = colors[i % colors.length];
+                bulb.className = 'light-bulb w-2.5 h-3.5 rounded-full inline-block';
+                bulb.style.backgroundColor = color;
+                bulb.style.boxShadow = `0 0 12px ${color}, 0 0 22px ${color}`;
+                bulb.style.animationDelay = `${(i % 4) * 0.4}s`;
+                container.appendChild(bulb);
+            }
+        })();
+
+        // 3. Realistic Snowfall Canvas Animation
+        (function initSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakeCount = width < 640 ? 65 : 130;
+            const flakes = Array.from({ length: flakeCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3.2 + 1,
+                speedY: Math.random() * 1.1 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.65 + 0.25,
+                wobble: Math.random() * Math.PI * 2
+            }));
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (const f of flakes) {
+                    f.wobble += 0.02;
+                    f.y += f.speedY;
+                    f.x += f.speedX + Math.sin(f.wobble) * 0.35;
+
+                    if (f.y > height) {
+                        f.y = -10;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animateSnow);
+            }
+            animateSnow();
+        })();
+
+        // 4. Live Countdown Timer to December 25
+        (function initCountdown() {
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minEl = document.getElementById('minutes');
+            const secEl = document.getElementById('seconds');
+            const labelEl = document.getElementById('countdownLabel');
+
+            function updateTimer() {
+                const now = new Date();
+                let year = now.getFullYear();
+                let christmas = new Date(year, 11, 25, 0, 0, 0); // Dec 25
+
+                // If today is Dec 25
+                if (now.getMonth() === 11 && now.getDate() === 25) {
+                    labelEl.textContent = translations[currentLang].christmasToday;
+                    daysEl.textContent = "00";
+                    hoursEl.textContent = "00";
+                    minEl.textContent = "00";
+                    secEl.textContent = "00";
+                    return;
+                }
+
+                // If Dec 25 has already passed this year, count down to next year's Dec 25
+                if (now > christmas) {
+                    christmas = new Date(year + 1, 11, 25, 0, 0, 0);
+                }
+
+                const diff = christmas - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / 1000 / 60) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minEl.textContent = String(mins).padStart(2, '0');
+                secEl.textContent = String(secs).padStart(2, '0');
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        })();
+
+        // 5. Toast Helper (No alert() used)
+        let toastTimeout;
+        function showToast(icon, message) {
+            const toast = document.getElementById('festiveToast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMessage').textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3200);
+        }
+
+        // 6. Sparkle Burst Effect on Click
+        function createSparkleBurst(x, y, emojiChar) {
+            const particles = [emojiChar, '✨', '⭐', '❄️', '💫'];
+            for (let i = 0; i < 10; i++) {
+                const el = document.createElement('span');
+                el.className = 'sparkle-particle';
+                el.textContent = particles[i % particles.length];
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                const angle = (Math.PI * 2 * i) / 10;
+                const dist = 45 + Math.random() * 55;
+                el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 900);
+            }
+        }
+
+        // 7. Interactive Wish Generator Logic
+        let currentBlessingIdx = 0;
+        (function initWishGenerator() {
+            const form = document.getElementById('wishForm');
+            const input = document.getElementById('userNameInput');
+            const placeholder = document.getElementById('wishPlaceholder');
+            const content = document.getElementById('personalizedWishContent');
+            const wishBody = document.getElementById('displayWishBody');
+            const whatsappBtn = document.getElementById('shareWhatsappBtn');
+            const facebookBtn = document.getElementById('shareFacebookBtn');
+            const instagramBtn = document.getElementById('shareInstagramBtn');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const newQuoteBtn = document.getElementById('newQuoteBtn');
+
+            function getSharePayload() {
+                const t = translations[currentLang];
+                const nameEl = document.getElementById('displayUserName');
+                const sender = nameEl ? nameEl.textContent : t.defaultSender;
+                const shareUrl = window.location.href;
+                const message = `${t.copyHeading(sender)}\n\n"${wishBody.textContent}"\n\n✨ ${t.footer} ✨\n${shareUrl}`;
+                return { sender, shareUrl, message };
+            }
+
+            function copyTextToClipboard(text) {
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = text;
+                tempTextArea.style.position = 'fixed';
+                tempTextArea.style.left = '-9999px';
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                let success = false;
+                try {
+                    success = document.execCommand('copy');
+                } catch (err) {
+                    success = false;
+                }
+                document.body.removeChild(tempTextArea);
+                return success;
+            }
+
+            function generateWish(e) {
+                if (e) e.preventDefault();
+                const t = translations[currentLang];
+                const rawName = input.value.trim();
+                const finalName = rawName || t.defaultSender;
+
+                document.getElementById('wishHeadingLine').innerHTML = t.wishHeadingHtml(finalName);
+                wishBody.textContent = t.blessings[currentBlessingIdx];
+
+                // Also sync sender name on the bottom Story Card
+                const storySenderEl = document.getElementById('storySenderTag');
+                if (storySenderEl) {
+                    storySenderEl.textContent = `— Warm Wishes from ${finalName} ❤️`;
+                }
+
+                placeholder.classList.add('hidden');
+                content.classList.remove('hidden');
+
+                const rect = content.getBoundingClientRect();
+                createSparkleBurst(rect.left + rect.width / 2, rect.top + 30, '🎄');
+                showToast('🎄', t.toastCreated(finalName));
+            }
+
+            form.addEventListener('submit', generateWish);
+
+            newQuoteBtn.addEventListener('click', (e) => {
+                const t = translations[currentLang];
+                currentBlessingIdx = (currentBlessingIdx + 1) % t.blessings.length;
+                wishBody.textContent = t.blessings[currentBlessingIdx];
+                createSparkleBurst(e.clientX, e.clientY, '✨');
+            });
+
+            // WhatsApp Share
+            whatsappBtn.addEventListener('click', () => {
+                const { message } = getSharePayload();
+                const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // Facebook Share
+            facebookBtn.addEventListener('click', () => {
+                const { shareUrl, message } = getSharePayload();
+                copyTextToClipboard(message);
+                const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(message)}`;
+                window.open(fbUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // Instagram Share (Copies wish + link & opens Instagram)
+            instagramBtn.addEventListener('click', () => {
+                const t = translations[currentLang];
+                const { message } = getSharePayload();
+                copyTextToClipboard(message);
+                showToast('📸', t.toastInsta);
+                setTimeout(() => {
+                    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+                }, 700);
+            });
+
+            // Copy Link & Wish
+            copyLinkBtn.addEventListener('click', () => {
+                const t = translations[currentLang];
+                const { message } = getSharePayload();
+                if (copyTextToClipboard(message)) {
+                    showToast('🔗', t.toastCopied);
+                } else {
+                    showToast('⚠️', 'Could not copy automatically. Please select and copy text.');
+                }
+            });
+        })();
+
+        // 10. Language Dropdown Menu Switcher (English, Hindi, Spanish, Portuguese, Malayalam, Tamil)
+        (function initLanguageDropdown() {
+            const wrapper = document.getElementById('langDropdownWrapper');
+            const langBtn = document.getElementById('langToggleBtn');
+            const menu = document.getElementById('langDropdownMenu');
+            const options = document.querySelectorAll('.lang-option');
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const t = translations[lang];
+                document.getElementById('soundLabel').textContent = isPlayingMusic ? t.soundPause : t.soundPlay;
+                document.getElementById('badgeText').textContent = t.badge;
+                document.getElementById('mainTitle').textContent = t.title;
+                document.getElementById('greetingMainText').innerHTML = t.greetingMain;
+                document.getElementById('greetingQuoteText').textContent = t.greetingQuote;
+                document.getElementById('countdownLabel').textContent = t.countdown;
+                document.getElementById('daysLabel').textContent = t.days;
+                document.getElementById('hoursLabel').textContent = t.hours;
+                document.getElementById('minLabel').textContent = t.min;
+                document.getElementById('secLabel').textContent = t.sec;
+                document.getElementById('cardTagline').textContent = t.cardTagline;
+                document.getElementById('shareSectionTitle').textContent = t.shareTitle;
+                document.getElementById('userNameInput').placeholder = t.placeholderInput;
+                document.getElementById('createWishBtn').innerHTML = `<span>${t.createBtn}</span>`;
+                document.getElementById('wishPlaceholder').textContent = t.wishPlaceholder;
+                document.getElementById('copyLinkLabel').textContent = t.copyLinkBtn;
+                document.getElementById('newQuoteBtn').textContent = t.newQuoteBtn;
+                document.getElementById('emojiHintText').textContent = t.emojiHint;
+                document.getElementById('footerText').textContent = t.footer;
+
+                // Update active highlight in dropdown list
+                options.forEach((opt) => {
+                    const isSelected = opt.dataset.lang === lang;
+                    const check = opt.querySelector('.lang-check');
+                    if (isSelected) {
+                        opt.classList.add('text-amber-300', 'bg-sky-500/20');
+                        opt.classList.remove('text-slate-200');
+                        check.classList.remove('hidden');
+                    } else {
+                        opt.classList.remove('text-amber-300', 'bg-sky-500/20');
+                        opt.classList.add('text-slate-200');
+                        check.classList.add('hidden');
+                    }
+                });
+
+                // Update personalized wish card if already visible
+                const wishContent = document.getElementById('personalizedWishContent');
+                if (!wishContent.classList.contains('hidden')) {
+                    const inputVal = document.getElementById('userNameInput').value.trim();
+                    const senderName = inputVal || t.defaultSender;
+                    document.getElementById('wishHeadingLine').innerHTML = t.wishHeadingHtml(senderName);
+                    document.getElementById('displayWishBody').textContent = t.blessings[currentBlessingIdx];
+                }
+            }
+
+            langBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = menu.classList.contains('hidden');
+                menu.classList.toggle('hidden', !isHidden);
+                langBtn.setAttribute('aria-expanded', String(isHidden));
+            });
+
+            options.forEach((opt) => {
+                opt.addEventListener('click', () => {
+                    const selectedLang = opt.dataset.lang;
+                    applyLanguage(selectedLang);
+                    menu.classList.add('hidden');
+                    langBtn.setAttribute('aria-expanded', 'false');
+                    showToast('🌐', translations[selectedLang].toastLang);
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    menu.classList.add('hidden');
+                    langBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+
+        // 11. Story Card Canvas Generator & Direct Status/Story Sharing
+        (function initStoryCardShare() {
+            const waStatusBtn = document.getElementById('directWhatsappStatusBtn');
+            const fbStoryBtn = document.getElementById('directFbStoryBtn');
+            const instaStoryBtn = document.getElementById('directInstaStoryBtn');
+            const downloadBtn = document.getElementById('downloadStoryCardBtn');
+            const storyImgEl = document.getElementById('storyOriginalImg');
+            const uploadInput = document.getElementById('uploadStoryPhotoInput');
+
+            // Allow user to load their gallery image directly onto the story card
+            uploadInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    storyImgEl.src = ev.target.result;
+                    storyImgEl.classList.remove('hidden');
+                    document.getElementById('storyFallbackPoster').classList.add('hidden');
+                    showToast('🖼️', 'Original Christmas photo loaded on Story Card!');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            function getStorySenderName() {
+                const inputVal = document.getElementById('userNameInput').value.trim();
+                return inputVal || 'Your Secret Santa';
+            }
+
+            // Render a crisp 1080x1920 Story Image (PNG Blob) with the Original Photo & Family Greeting
+            function renderStoryImageBlob() {
+                return new Promise((resolve) => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1080;
+                    canvas.height = 1920;
+                    const ctx = canvas.getContext('2d');
+
+                    // Background festive night gradient
+                    const bgGrad = ctx.createLinearGradient(0, 0, 0, 1920);
+                    bgGrad.addColorStop(0, '#071947');
+                    bgGrad.addColorStop(0.5, '#12469c');
+                    bgGrad.addColorStop(1, '#071024');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, 1080, 1920);
+
+                    // Golden Border Frame
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 14;
+                    ctx.strokeRect(36, 36, 1008, 1848);
+
+                    function drawBottomBannerAndFinish() {
+                        // Family Christmas Greeting Banner at Bottom
+                        ctx.fillStyle = 'rgba(127, 29, 29, 0.92)';
+                        ctx.fillRect(70, 1540, 940, 290);
+                        ctx.strokeStyle = '#fbbf24';
+                        ctx.lineWidth = 6;
+                        ctx.strokeRect(70, 1540, 940, 290);
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 44px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Aapko & Aapki Family ko Christmas ki', 540, 1630);
+                        ctx.fillText('Dher Saari Shubhkamnayein! ✨🎁❤️', 540, 1695);
+
+                        const sender = getStorySenderName();
+                        ctx.fillStyle = '#fde047';
+                        ctx.font = 'italic 38px sans-serif';
+                        ctx.fillText(`— Warm Wishes from ${sender}`, 540, 1775);
+
+                        canvas.toBlob((blob) => resolve(blob), 'image/png');
+                    }
+
+                    // If original image is loaded, draw it cleanly on the Story Canvas
+                    if (storyImgEl && !storyImgEl.classList.contains('hidden') && storyImgEl.complete && storyImgEl.naturalWidth > 0) {
+                        try {
+                            ctx.drawImage(storyImgEl, 70, 70, 940, 1430);
+                            drawBottomBannerAndFinish();
+                            return;
+                        } catch (err) {
+                            // Fallback if cross-origin tainted
+                        }
+                    }
+
+                    // Stylized Poster Fallback on Canvas
+                    ctx.fillStyle = '#fde047';
+                    ctx.font = 'bold 76px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('🎄 Merry Christmas! 🎄', 540, 320);
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 46px sans-serif';
+                    ctx.fillText('Wishing you and your family a', 540, 680);
+                    ctx.fillStyle = '#fca5a5';
+                    ctx.font = 'bold 68px sans-serif';
+                    ctx.fillText('Merry Christmas', 540, 780);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 54px sans-serif';
+                    ctx.fillText('and a Happy New Year!', 540, 870);
+
+                    ctx.fillStyle = '#dc2626';
+                    ctx.fillRect(140, 980, 800, 140);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 36px sans-serif';
+                    ctx.fillText('Spread Love, Share Happiness', 540, 1040);
+                    ctx.fillText('and Make the World Brighter!', 540, 1090);
+
+                    drawBottomBannerAndFinish();
+                });
+            }
+
+            async function shareStoryCard(platform) {
+                const sender = getStorySenderName();
+                const shareText = `🎄 *MERRY CHRISTMAS!* 🎄\n\nAapko & Aapki Family ko Christmas ki Dher Saari Shubhkamnayein! ✨🎁❤️\n\n— Warm Wishes from *${sender}*\n${window.location.href}`;
+
+                try {
+                    const blob = await renderStoryImageBlob();
+                    const file = new File([blob], 'Merry-Christmas-Family-Story.png', { type: 'image/png' });
+
+                    // Native Mobile Share Sheet (Posts directly with Image to WhatsApp Status / FB Story / Insta Story)
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Merry Christmas Family Greetings',
+                            text: shareText
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    // Fallback to direct app/web sharing if native file share is canceled or unsupported
+                }
+
+                // Fallback Actions
+                if (platform === 'whatsapp') {
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+                } else if (platform === 'facebook') {
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+                } else if (platform === 'instagram') {
+                    const temp = document.createElement('textarea');
+                    temp.value = shareText;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast('📸', 'Greeting copied! Opening Instagram Story...');
+                    setTimeout(() => {
+                        window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+                    }, 700);
+                }
+            }
+
+            waStatusBtn.addEventListener('click', () => shareStoryCard('whatsapp'));
+            fbStoryBtn.addEventListener('click', () => shareStoryCard('facebook'));
+            instaStoryBtn.addEventListener('click', () => shareStoryCard('instagram'));
+
+            downloadBtn.addEventListener('click', async () => {
+                const blob = await renderStoryImageBlob();
+                const downloadUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = 'Merry-Christmas-Family-Story.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(downloadUrl);
+                showToast('🖼️', 'Story photo saved! Ready for WhatsApp/FB/Insta Status!');
+            });
+        })();
+    </script>
+</body>
+</html>
